@@ -127,21 +127,11 @@ body {
   outline-offset: 4px;
 }
 
-.board-render,
-.board-photo {
+.board-render {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.board-render {
   transform: translateY(-2%);
-}
-
-.board-photo {
-  width: 90%;
-  margin: 5% auto;
-  border-radius: 4px;
 }
 
 #board-guide {
@@ -202,8 +192,7 @@ body {
     padding-bottom: clamp(24px, 100svh - 180vw, 108px);
   }
 
-  .board-render,
-  .board-photo {
+  .board-render {
     grid-row: 1;
     transform: none;
   }

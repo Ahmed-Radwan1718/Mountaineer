@@ -1,13 +1,7 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Image from "next/image";
 import { Icon } from "./icons";
 
 export default function Home() {
-  // Use the existing photo when the optional local CAD render is absent.
-  const render = "/boards/walnut-pair.webp";
-  const hasRender = existsSync(join(process.cwd(), "public", render));
-
   return (
     <div className="home">
       <header className="site-header">
@@ -31,13 +25,12 @@ export default function Home() {
         </div>
 
         <Image
-          className={hasRender ? "board-render" : "board-photo"}
-          src={hasRender ? render : "/slides/board-pair.png"}
-          alt="Small and large walnut cutting boards with rounded edges and a curved end"
-          width={hasRender ? 2100 : 1510}
-          height={hasRender ? 1701 : 1041}
-          sizes="(max-width: 759px) 100vw, (max-width: 1800px) 61vw, 1098px"
-          unoptimized={hasRender}
+          className="board-render"
+          src="/boards/walnut-pair.webp"
+          alt="A small walnut cutting board stacked at an angle on a larger one, both with curved ends."
+          width={2100}
+          height={1701}
+          sizes="(max-width: 510px) 100vw, (max-width: 759px) 510px, (max-width: 1800px) 61vw, 1098px"
           loading="eager"
           fetchPriority="high"
         />
