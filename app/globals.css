@@ -39,7 +39,6 @@ header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  border-bottom: 1px solid #21382817;
   background: var(--paper);
 }
 header button { justify-self: start; min-height: 44px; font-size: 15px; }
@@ -65,6 +64,15 @@ main {
   justify-content: center;
   min-height: max(610px, calc(100svh - var(--header)));
   padding: 80px 0 115px var(--gutter);
+}
+main::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: clamp(52px, 8vw, 136px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper), transparent);
 }
 .scene {
   position: absolute;
