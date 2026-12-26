@@ -33,25 +33,35 @@ export default function Slideshow() {
 
   return (
     <section className="slideshow" aria-label="Mountaineer cutting boards" aria-roledescription="carousel">
-      <div
-        className="slide-track"
-        style={{ transform: `translateX(-${current * 100}%)` }}
-        onTouchStart={event => { touchStart.current = event.touches[0].clientX; }}
-        onTouchCancel={() => { touchStart.current = null; }}
-        onTouchEnd={event => {
-          if (touchStart.current === null) return;
-          const distance = touchStart.current - event.changedTouches[0].clientX;
-          touchStart.current = null;
-          if (Math.abs(distance) > 40) {
-            setCurrent((current + Math.sign(distance) + photos.length) % photos.length);
-          }
-        }}
-      >
-        {photos.map((photo, index) => (
-          <div className="slide" key={photo.src} aria-hidden={index !== current}>
-            <Image {...photo} fill sizes="100vw" loading="eager" fetchPriority={index === 0 ? "high" : "auto"} />
-          </div>
-        ))}
+      <div className="hero-copy">
+        <p>Wooden cutting boards</p>
+        <h1>
+          Less plastic.<br />
+          More purpose.<br />
+          <em>Built to last.</em>
+        </h1>
+      </div>
+      <div className="slide-window">
+        <div
+          className="slide-track"
+          style={{ transform: `translateX(-${current * 100}%)` }}
+          onTouchStart={event => { touchStart.current = event.touches[0].clientX; }}
+          onTouchCancel={() => { touchStart.current = null; }}
+          onTouchEnd={event => {
+            if (touchStart.current === null) return;
+            const distance = touchStart.current - event.changedTouches[0].clientX;
+            touchStart.current = null;
+            if (Math.abs(distance) > 40) {
+              setCurrent((current + Math.sign(distance) + photos.length) % photos.length);
+            }
+          }}
+        >
+          {photos.map((photo, index) => (
+            <div className="slide" key={photo.src} aria-hidden={index !== current}>
+              <Image {...photo} fill sizes="(max-width: 720px) 100vw, 81vw" loading="eager" fetchPriority={index === 0 ? "high" : "auto"} />
+            </div>
+          ))}
+        </div>
       </div>
       <div className="slide-controls">
         {photos.map((photo, index) => (
