@@ -23,3 +23,83 @@ body {
 .site-header span:last-child {
   justify-self: end;
 }
+
+.slideshow {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-track {
+  display: flex;
+  aspect-ratio: 3 / 2;
+  touch-action: pan-y pinch-zoom;
+  transition: transform 700ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+}
+
+.slide img {
+  object-fit: cover;
+}
+
+.slide-controls {
+  position: absolute;
+  bottom: clamp(10px, 2vw, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 0 6px;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 24px;
+}
+
+.slide-controls button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+
+.slide-controls button[aria-pressed]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.slide-controls button[aria-pressed="true"]::before {
+  background: currentColor;
+}
+
+.slide-controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-track { transition: none; }
+}
+
+@media (max-width: 768px) {
+  .slide-controls {
+    position: static;
+    transform: none;
+    width: fit-content;
+    margin: 6px auto;
+    background: transparent;
+  }
+
+  .slide-controls button {
+    color: #000;
+    height: 44px;
+  }
+}
