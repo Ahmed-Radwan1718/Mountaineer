@@ -26,3 +26,195 @@ body {
 .site-header span:last-child {
   justify-self: end;
 }
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond_400Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  src: url("/fonts/CormorantGaramond_400Regular_Italic.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans_400Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 700;
+  src: url("/fonts/DMSans_700Bold.woff2") format("woff2");
+  font-display: swap;
+}
+
+.home {
+  --ink: #493329;
+  --cream: #f5e8d3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: min(100svh, 76vw, 1368px);
+}
+
+.board-hero {
+  width: min(100%, 1800px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 39% 61%;
+  align-items: center;
+  box-sizing: border-box;
+  padding-bottom: min(4.2vw, 76px);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+.hero-copy {
+  padding-left: 20%;
+}
+
+.board-label {
+  margin: 0;
+  font-size: clamp(10px, .84vw, 14px);
+  line-height: 1.35;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .185em;
+}
+
+.hero-copy h1 {
+  margin: clamp(18px, 2.1vw, 36px) 0 clamp(30px, 3.2vw, 60px) -.034em;
+  font: 400 min(7.8vw, 140px)/.94 "Cormorant Garamond", "Times New Roman", serif;
+  letter-spacing: -.035em;
+}
+
+.hero-copy em {
+  display: block;
+  letter-spacing: -.025em;
+}
+
+.board-action,
+.guide-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.board-action {
+  min-height: clamp(50px, 4vw, 64px);
+  padding: 0 clamp(22px, 1.9vw, 36px);
+  gap: clamp(23px, 1.9vw, 34px);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--cream);
+  font: inherit;
+  font-size: clamp(15px, 1.11vw, 18px);
+}
+
+.board-action:hover {
+  background: #322117;
+}
+
+.board-hero button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.board-render,
+.board-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.board-render {
+  transform: translateY(-2%);
+}
+
+.board-photo {
+  width: 90%;
+  margin: 5% auto;
+  border-radius: 4px;
+}
+
+#board-guide {
+  box-sizing: border-box;
+  width: min(460px, 92vw);
+  max-height: 90svh;
+  padding: 52px clamp(24px, 4vw, 44px) 44px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 0;
+  border-radius: 6px;
+}
+
+#board-guide::backdrop {
+  background: rgb(40 24 15 / 38%);
+}
+
+.guide-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  background: transparent;
+}
+
+#board-guide h2 {
+  font: 400 clamp(34px, 6vw, 48px)/1 "Cormorant Garamond", "Times New Roman", serif;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+
+#board-guide dl {
+  margin: 0;
+}
+
+#board-guide dt {
+  margin-top: 24px;
+  font-weight: 700;
+}
+
+#board-guide dd {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 759px) {
+  .home {
+    min-height: 100svh;
+  }
+
+  .board-hero {
+    grid-template-columns: 100%;
+    align-content: center;
+    max-width: 510px;
+    gap: clamp(20px, 9vw, 46px);
+    padding-bottom: clamp(24px, 100svh - 180vw, 108px);
+  }
+
+  .board-render,
+  .board-photo {
+    grid-row: 1;
+    transform: none;
+  }
+
+  .hero-copy {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(48px, 17.1vw, 86px);
+    margin: 19px 0 30px;
+  }
+}
