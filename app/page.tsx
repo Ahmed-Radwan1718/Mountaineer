@@ -30,7 +30,7 @@ export default function Home() {
           alt="A small walnut cutting board stacked at an angle on a larger one, both with curved ends."
           width={2100}
           height={1701}
-          sizes="(max-width: 510px) 100vw, (max-width: 759px) 510px, (max-width: 1800px) 61vw, 1098px"
+          unoptimized
           loading="eager"
           fetchPriority="high"
         />
