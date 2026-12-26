@@ -1,5 +1,6 @@
 body {
   margin: 0;
+  background-color: #f5e8d3ff;
 }
 
 .site-header {
@@ -9,9 +10,11 @@ body {
   padding: clamp(16px, 2vw, 24px) clamp(20px, 4vw, 72px);
 }
 
-.site-header img {
+.site-logo {
   width: clamp(96px, 10vw, 142px);
-  height: auto;
+  aspect-ratio: 468 / 185;
+  background-color: #493329ff;
+  mask: url("/mountaineer.svg") center / contain no-repeat;
 }
 
 .site-header svg {
