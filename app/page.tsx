@@ -16,8 +16,7 @@ export default function Home() {
 
       <main className="board-hero">
         <div className="hero-copy">
-          <p className="board-label">Everyday kitchenware</p>
-          <h1>For a clove <em>or a crowd.</em></h1>
+          <h1>Non-toxic everyday <em>kitchenware</em></h1>
           <button className="board-action" type="button" popoverTarget="board-guide">
             Explore the boards
             <Icon name="right" />
