@@ -1,3 +1,25 @@
 body {
   margin: 0;
 }
+
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: clamp(16px, 2vw, 24px) clamp(20px, 4vw, 72px);
+}
+
+.site-header img {
+  width: clamp(96px, 10vw, 142px);
+  height: auto;
+}
+
+.site-header svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.site-header span:last-child {
+  justify-self: end;
+}

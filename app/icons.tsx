@@ -1,5 +1,6 @@
 const paths = {
-  menu: "M2 8h20M2 16h20",
+  menu: "M2 5h20M2 12h20M2 19h20",
+  cart: "M1.5 3h3l2.6 12a1.5 1.5 0 0 0 1.5 1.2h10M5.3 6.5h16.8l-2 6.5H6.7M10 20a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 1 1 2.5 0M19 20a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 1 1 2.5 0",
   bag: "M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 1 1 8 0v3",
   plus: "M4 12h16M12 4v16",
   minus: "M4 12h16",
@@ -19,13 +20,3 @@ export function Icon({ name }: { name: keyof typeof paths }) {
   );
 }
 
-export function Wordmark() {
-  return (
-    <a className="wordmark" href="/" aria-label="Mountaineer home">
-      <svg aria-hidden="true" viewBox="87 14 226 70" fill="currentColor">
-        <path d="M88 82 136 55 151 59 176 38 186 46 210 15 231 42 241 43 258 60 267 56 312 83 268 76 239 82 215 78 188 83 163 77 129 82Z" />
-      </svg>
-      Mountaineer
-    </a>
-  );
-}
