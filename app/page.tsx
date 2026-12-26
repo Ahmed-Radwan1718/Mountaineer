@@ -18,7 +18,7 @@ export default function Home() {
         <div className="hero-copy">
           <h1>Non-toxic everyday <em>kitchenware</em></h1>
           <button className="board-action" type="button" popoverTarget="board-guide">
-            Explore the boards
+            Explore products
             <Icon name="right" />
           </button>
         </div>
