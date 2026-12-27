@@ -6,7 +6,7 @@ import { boardSet, priceLabel } from "../../products";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: `${boardSet.name} · ${boardSet.edition} | Mountaineer`,
+  title: `${boardSet.name} | Mountaineer`,
   description: boardSet.description,
 };
 
@@ -14,7 +14,7 @@ function SetDetails({ title, children }: { title: string; children: React.ReactN
   return (
     <details>
       <summary>{title} <Icon name="plus" /></summary>
-      {children}
+      <div className={styles.detailBody}>{children}</div>
     </details>
   );
 }
@@ -33,7 +33,6 @@ export default function WalnutBoardSet() {
         unoptimized
       />
       <section className={styles.info} aria-labelledby="set-title">
-        <p className={styles.edition}>{boardSet.edition}</p>
         <h1 id="set-title">Walnut <em>cutting boards</em></h1>
         <p className={styles.price}>{priceLabel(boardSet.price)}</p>
         <p className={styles.description}>{boardSet.description}</p>
