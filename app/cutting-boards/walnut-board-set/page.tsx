@@ -39,15 +39,13 @@ export default function WalnutBoardSet() {
         <AddToCart />
         <div className={styles.details}>
           <SetDetails title="What’s included">
-            <dl>
-              <dt>Small board</dt>
-              <dd>For mincing garlic, slicing a lemon or making a sandwich.</dd>
-              <dt>Large board</dt>
-              <dd>For chopping vegetables for the week or carving a roast.</dd>
-            </dl>
+            <ul>
+              <li>Small board</li>
+              <li>Large board</li>
+            </ul>
           </SetDetails>
           <SetDetails title="Material">
-            <p>{boardSet.material}. The grain and shade vary naturally from one board to the next.</p>
+            <p>{boardSet.material}</p>
           </SetDetails>
           <SetDetails title="Care &amp; replacement">
             <p>Wash by hand with warm, soapy water and dry upright. Keep both boards out of the dishwasher.</p>

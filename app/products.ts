@@ -6,7 +6,7 @@ export const boardSet = {
   image: "/boards/walnut-set.webp",
   thumbnail: "/boards/walnut-set-card.webp",
   alt: "Two walnut cutting boards stacked at an angle, with a sprig of rosemary and a small dish of salt.",
-  material: "Solid walnut",
+  material: "American black walnut",
   price: 3000, // Temporary price in EGP for the complete set.
   description: "One small board and one large, both in solid walnut. The curved ends make them easy to lift from the counter.",
 };

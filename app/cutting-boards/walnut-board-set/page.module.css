@@ -109,7 +109,7 @@
   }
 }
 
-.details dl,
+.details ul,
 .details p {
   font-size: clamp(15px, 1.1vw, 18px);
   line-height: 1.55;
@@ -117,12 +117,9 @@
   margin: 0 0 1.25em;
 }
 
-.details dt {
-  font-weight: 700;
-}
-
-.details dd {
-  margin: .2em 0 1em;
+.details ul {
+  padding: 0;
+  list-style: none;
 }
 
 @media (min-width: 901px) and (min-height: 640px) {
