@@ -136,6 +136,19 @@ html:has(#product-menu:popover-open) {
 }
 
 @font-face {
+  font-family: "Baskervville";
+  src: url("/fonts/baskervville-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Baskervville";
+  font-style: italic;
+  src: url("/fonts/baskervville-latin-400-italic.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Cormorant Garamond";
   src: url("/fonts/CormorantGaramond_400Regular.woff2") format("woff2");
   font-display: swap;
@@ -195,8 +208,7 @@ html:has(#product-menu:popover-open) {
 
 .hero-copy h1 {
   margin: 0 0 clamp(30px, 3.2vw, 60px) -.034em;
-  font: 400 min(7.8vw, 140px)/.94 "Cormorant Garamond", "Times New Roman", serif;
-  letter-spacing: -.035em;
+  font: 400 min(6.6vw, 118px)/1.08 "Baskerville Old Face", "Baskervville", var(--serif);
 }
 
 .hero-copy em {
@@ -313,7 +325,7 @@ html:has(#product-menu:popover-open) {
   }
 
   .hero-copy h1 {
-    font-size: clamp(48px, 17.1vw, 86px);
+    font-size: clamp(42px, 14.4vw, 73px);
     margin: 0 0 30px;
   }
 }
@@ -504,7 +516,7 @@ html:has(#product-menu:popover-open) {
 }
 
 [data-motion] .hero-copy h1 {
-  font-size: min(7.8vw, 12.7svh, 140px);
+  font-size: min(6.6vw, 10.75svh, 118px);
 }
 
 [data-motion] .hero-boards .board-render {
@@ -652,7 +664,7 @@ html:has(#product-menu:popover-open) {
   }
 
   [data-motion] .hero-copy h1 {
-    font-size: min(17.1vw, 8.8svh, 86px);
+    font-size: min(14.4vw, 7.45svh, 73px);
     margin-bottom: min(3.6svh, 30px);
   }
 
