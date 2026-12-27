@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { Icon } from "./icons";
 
@@ -41,9 +42,9 @@ export function ProductMenu() {
           </button>
           <span className="site-logo" aria-hidden="true" />
         </div>
-        <button className="menu-product" type="button" aria-haspopup="dialog" popoverTarget="board-guide" onClick={dismiss}>
+        <Link className="menu-product" href="/cutting-boards" onClick={dismiss}>
           Cutting boards <Icon name="right" />
-        </button>
+        </Link>
         <button className="menu-product" type="button" aria-haspopup="dialog" popoverTarget="bowl-guide" onClick={dismiss}>
           Mixing bowls <Icon name="right" />
         </button>
