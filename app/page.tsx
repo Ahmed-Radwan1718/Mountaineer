@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "./icons";
-import { Guide, MixingBowlsGuide } from "./product-guide";
+import { MixingBowlsGuide } from "./product-guide";
+import { boardSet } from "./products";
 import { ScrollStory } from "./scroll-story";
 import { SiteHeader } from "./site-header";
 
@@ -116,10 +118,10 @@ function Collection() {
       <div className="shelf">
         <h2 id="collection-title">The <em>collection</em></h2>
         <div className="products">
-          <button type="button" popoverTarget="board-guide">
+          <Link href="/cutting-boards">
             <span className="product-image"><Boards /></span>
-            <span className="product-name">Walnut cutting boards <Icon name="diagonal" /></span>
-          </button>
+            <span className="product-name">{boardSet.name} <Icon name="diagonal" /></span>
+          </Link>
           <button type="button" popoverTarget="bowl-guide">
             <span className="product-image"><MixingBowls /></span>
             <span className="product-name">Mixing bowls <Icon name="diagonal" /></span>
@@ -138,12 +140,6 @@ export default function Home() {
         <Standard />
       </div>
       <Collection />
-      <Guide id="board-guide" title="Which board fits?">
-        <dt>Small board</dt>
-        <dd>For mincing garlic, slicing a lemon or making a sandwich.</dd>
-        <dt>Large board</dt>
-        <dd>For chopping vegetables for the week or carving a roast.</dd>
-      </Guide>
       <MixingBowlsGuide />
     </ScrollStory>
   );

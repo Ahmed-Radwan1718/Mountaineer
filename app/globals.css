@@ -24,10 +24,6 @@ body {
   height: 26px;
 }
 
-.site-header > span:last-child {
-  justify-self: end;
-}
-
 .menu-toggle,
 .menu-product {
   display: flex;
@@ -181,6 +177,7 @@ html:has(#product-menu:popover-open) {
   --cream: #f5e8d3;
   --moss: #34452b;
   --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --display: "Baskerville Old Face", "Baskervville", var(--serif);
   position: relative;
   color: var(--ink);
   font-family: "DM Sans", Arial, sans-serif;
@@ -209,7 +206,7 @@ html:has(#product-menu:popover-open) {
 
 .hero-copy h1 {
   margin: 0 0 clamp(30px, 3.2vw, 60px) -.034em;
-  font: 400 min(6.6vw, 118px)/1.08 "Baskerville Old Face", "Baskervville", var(--serif);
+  font: 400 min(6.6vw, 118px)/1.08 var(--display);
 }
 
 .hero-copy em {
@@ -421,9 +418,10 @@ html:has(#product-menu:popover-open) {
   gap: 7vw;
 }
 
-.products button,
+.products > :is(a, button),
 .steps button {
   display: block;
+  text-decoration: none;
   border: 0;
   background: transparent;
   padding: 0;
@@ -464,7 +462,7 @@ html:has(#product-menu:popover-open) {
   letter-spacing: -.03em;
 }
 
-.products button:hover .product-name {
+.products > :is(a, button):hover .product-name {
   color: var(--moss);
   border-color: currentColor;
 }

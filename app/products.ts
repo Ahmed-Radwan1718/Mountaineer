@@ -1,16 +1,14 @@
-// Sample catalog for the homepage preview. Confirm prices and details before launch.
+export const boardSet = {
+  id: "walnut-board-set",
+  name: "Walnut cutting boards",
+  material: "Solid walnut",
+  price: 3000, // Temporary price in EGP for the complete set.
+  description: "One small board and one large, both in solid walnut. The curved ends make them easy to lift from the counter.",
+};
+
 export const products = [
-  {
-    id: "board",
-    name: "Walnut Cutting Board",
-    material: "Solid walnut",
-    price: 1500,
-    image: "/board.webp",
-    alt: "Walnut cutting board with a perimeter groove on a limestone counter",
-    description: "A generous surface for everyday prep, with a carved groove to catch juices as you slice.",
-    detail: "Rounded corners and a softly bevelled edge frame the natural grain of the walnut.",
-    care: "Hand wash and dry upright. Keep out of the dishwasher.",
-  },
+  boardSet,
+  // Sample catalog entry. Confirm price and details before launch.
   {
     id: "bowls",
     name: "Mixing Bowls",

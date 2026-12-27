@@ -1,14 +1,13 @@
-import { Icon } from "./icons";
+import Link from "next/link";
+import { CartButton } from "./cart";
 import { ProductMenu } from "./product-menu";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <ProductMenu />
-      <span className="site-logo" role="img" aria-label="Mountaineer" />
-      <span role="img" aria-label="Cart">
-        <Icon name="cart" />
-      </span>
+      <Link className="site-logo" href="/" aria-label="Mountaineer home" />
+      <CartButton />
     </header>
   );
 }
