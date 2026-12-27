@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Icon } from "./icons";
-import { ProductMenu } from "./product-menu";
+import { Guide, MixingBowlsGuide } from "./product-guide";
 import { ScrollStory } from "./scroll-story";
+import { SiteHeader } from "./site-header";
 
 const pillars = [
   {
@@ -42,13 +43,7 @@ function Boards({ hero = false }: { hero?: boolean }) {
 function Hero() {
   return (
     <div className="home">
-      <header className="site-header">
-        <ProductMenu />
-        <span className="site-logo" role="img" aria-label="Mountaineer" />
-        <span role="img" aria-label="Cart">
-          <Icon name="cart" />
-        </span>
-      </header>
+      <SiteHeader />
       <div className="board-hero">
         <div className="hero-copy">
           <h1>Non-toxic everyday <em>kitchenware</em></h1>
@@ -135,25 +130,6 @@ function Collection() {
   );
 }
 
-function Guide({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <div id={id} className="guide" popover="auto" role="dialog" aria-labelledby={`${id}-title`}>
-      <button
-        className="guide-close"
-        type="button"
-        autoFocus
-        aria-label="Close guide"
-        popoverTarget={id}
-        popoverTargetAction="hide"
-      >
-        <Icon name="close" />
-      </button>
-      <h2 id={`${id}-title`}>{title}</h2>
-      <dl>{children}</dl>
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <ScrollStory>
@@ -168,12 +144,7 @@ export default function Home() {
         <dt>Large board</dt>
         <dd>For chopping vegetables for the week or carving a roast.</dd>
       </Guide>
-      <Guide id="bowl-guide" title="Mixing bowls">
-        <dt>Stainless steel</dt>
-        <dd>Whisk a dressing, mix a batter or toss a salad. The bowls nest together to save shelf space.</dd>
-        <dt>Care</dt>
-        <dd>Wash with a soft sponge and dry before stacking.</dd>
-      </Guide>
+      <MixingBowlsGuide />
     </ScrollStory>
   );
 }
