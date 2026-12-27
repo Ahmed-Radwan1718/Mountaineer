@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
@@ -130,8 +131,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         ) : (
           <>
             <div className={styles.line}>
-              <Link href={boardSet.href} onClick={close}>{boardSet.name}</Link>
-              <p>{boardSet.edition} · {priceLabel(boardSet.price)} per set</p>
+              <Link className={styles.product} href={boardSet.href} onClick={close}>
+                <Image src={boardSet.thumbnail} alt="" width={88} height={88} unoptimized />
+                <div>
+                  <span>{boardSet.name}</span>
+                  <p>{boardSet.edition} · {priceLabel(boardSet.price)} per set</p>
+                </div>
+              </Link>
               <div className={styles.controls}>
                 <Quantity value={count} change={update} />
                 <button type="button" className={styles.remove} onClick={() => update(0)}>Remove</button>
