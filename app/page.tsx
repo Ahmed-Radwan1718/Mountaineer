@@ -65,8 +65,7 @@ function Hero() {
 
 function Standard() {
   return (
-    <section className="standard" aria-labelledby="standard-title">
-      <h2 id="standard-title">The Mountaineer Standard</h2>
+    <section className="standard" aria-label="Product features">
       {pillars.map(({ name, view, alt, copy }) => (
         <article key={view} className="pillar" id={view}>
           <div className="detail">
@@ -80,12 +79,12 @@ function Standard() {
             />
           </div>
           <div className="explanation">
-            <h3>{name}</h3>
+            <h2>{name}</h2>
             <p>{copy}</p>
           </div>
         </article>
       ))}
-      <nav className="steps" aria-label="The Mountaineer Standard">
+      <nav className="steps" aria-label="Choose a feature">
         {pillars.map(({ name, view }, index) => (
           <button key={view} type="button" aria-label={name} aria-controls={view}>
             0{index + 1}
