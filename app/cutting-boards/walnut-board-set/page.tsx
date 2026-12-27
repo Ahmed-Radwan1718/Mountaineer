@@ -22,16 +22,20 @@ function SetDetails({ title, children }: { title: string; children: React.ReactN
 export default function WalnutBoardSet() {
   return (
     <main className={styles.product}>
-      <Image
-        className={styles.media}
-        src={boardSet.image}
-        alt={boardSet.alt}
-        width={1920}
-        height={1920}
-        loading="eager"
-        fetchPriority="high"
-        unoptimized
-      />
+      <figure className={styles.media}>
+        <Image
+          src={boardSet.image}
+          alt={boardSet.alt}
+          width={1920}
+          height={1920}
+          loading="eager"
+          fetchPriority="high"
+          unoptimized
+        />
+        <figcaption>
+          Rendered in 3D from our original designs. <span>No generative AI used.</span>
+        </figcaption>
+      </figure>
       <section className={styles.info} aria-labelledby="set-title">
         <h1 id="set-title">Walnut <em>cutting boards</em></h1>
         <p className={styles.price}>{priceLabel(boardSet.price)}</p>
