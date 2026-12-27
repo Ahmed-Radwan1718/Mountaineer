@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { cuttingBoards, priceLabel } from "../products";
 import styles from "./page.module.css";
@@ -16,9 +17,14 @@ export default function CuttingBoards() {
         {cuttingBoards.map((product) => (
           <li key={product.id}>
             <Link className={styles.card} href={product.href}>
-              <div className={styles.placeholder} aria-hidden="true">
-                <span className="site-logo" />
-              </div>
+              <Image
+                className={styles.photo}
+                src={product.thumbnail}
+                alt=""
+                width={864}
+                height={864}
+                unoptimized
+              />
               <h2>{product.name}</h2>
               <p>
                 {priceLabel(product.price)}

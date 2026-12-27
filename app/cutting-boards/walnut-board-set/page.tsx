@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { AddToCart } from "../../cart";
 import { Icon } from "../../icons";
 import { boardSet, priceLabel } from "../../products";
@@ -21,10 +22,16 @@ function SetDetails({ title, children }: { title: string; children: React.ReactN
 export default function WalnutBoardSet() {
   return (
     <main className={styles.product}>
-      <div className={styles.media} role="img" aria-label="Image of the walnut cutting board set coming soon">
-        <span className="site-logo" aria-hidden="true" />
-        <span>Image coming soon</span>
-      </div>
+      <Image
+        className={styles.media}
+        src={boardSet.image}
+        alt={boardSet.alt}
+        width={1920}
+        height={1920}
+        loading="eager"
+        fetchPriority="high"
+        unoptimized
+      />
       <section className={styles.info} aria-labelledby="set-title">
         <p className={styles.edition}>{boardSet.edition}</p>
         <h1 id="set-title">Walnut <em>cutting boards</em></h1>

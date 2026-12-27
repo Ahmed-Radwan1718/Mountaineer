@@ -10,21 +10,12 @@
 
 .media {
   min-width: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
   aspect-ratio: 1.06;
   border-radius: 5px;
   background: #ecdbc1;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 15px;
-  color: #7a614b;
-  font-size: 14px;
-}
-
-.media :global(.site-logo) {
-  width: clamp(82px, 7vw, 115px);
-  background: currentColor;
-  opacity: .42;
 }
 
 .info {
@@ -122,7 +113,6 @@
     position: sticky;
     top: 4svh;
     max-height: 90svh;
-    width: 100%;
   }
 }
 
@@ -135,7 +125,7 @@
   }
 
   .media {
-    aspect-ratio: 1.32;
+    aspect-ratio: 1.22;
   }
 
   .info {

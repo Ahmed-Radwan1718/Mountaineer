@@ -27,17 +27,12 @@
   text-decoration: none;
 }
 
-.placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
   background: #ecdbc1;
   border-radius: 5px;
-}
-
-.placeholder :global(.site-logo) {
-  width: min(25%, 86px);
-  opacity: .28;
 }
 
 .card h2 {
