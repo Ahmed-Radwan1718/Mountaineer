@@ -15,10 +15,8 @@
   height: auto;
   object-fit: cover;
   aspect-ratio: 1.06;
-  padding: clamp(10px, 1vw, 12px);
-  border: 1px solid rgb(73 51 41 / 45%);
-  border-radius: 4px;
-  background: var(--cream);
+  border: 1px solid rgb(73 51 41 / 15%);
+  border-radius: 6px;
 }
 
 .info {
