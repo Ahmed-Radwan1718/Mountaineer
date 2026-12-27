@@ -3,11 +3,12 @@ body {
   background-color: #f5e8d3ff;
 }
 
-.site-header {
+.site-header,
+.menu-header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: clamp(16px, 2vw, 24px) clamp(20px, 4vw, 72px);
+  padding: clamp(16px, 2vw, 24px) var(--gutter);
 }
 
 .site-logo {
@@ -23,8 +24,121 @@ body {
   height: 26px;
 }
 
-.site-header span:last-child {
+.site-header > span:last-child {
   justify-self: end;
+}
+
+.menu-toggle,
+.menu-product {
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -9px;
+}
+
+html:has(#product-menu:popover-open) {
+  overflow: hidden;
+}
+
+#product-menu {
+  box-sizing: border-box;
+  inset: 0 auto 0 0;
+  margin: 0;
+  border: 0;
+  width: clamp(364px, 35vw, 640px);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  padding: 0 var(--gutter) 32px;
+  overscroll-behavior: contain;
+  color: var(--cream);
+  background: var(--moss);
+}
+
+#product-menu::backdrop {
+  background: rgb(40 24 15 / 30%);
+}
+
+.home:has(#product-menu:popover-open) .hero-copy {
+  visibility: hidden;
+}
+
+.menu-header {
+  padding-inline: 0;
+  margin-bottom: clamp(32px, 9svh, 120px);
+}
+
+.menu-header .site-logo {
+  visibility: hidden;
+  background-color: currentColor;
+}
+
+.menu-product {
+  width: 100%;
+  min-height: 64px;
+  justify-content: space-between;
+  padding-block: .55em;
+  font: 400 clamp(36px, 3.25vw, 58px)/1.1 var(--serif);
+  letter-spacing: -.035em;
+}
+
+.menu-product + .menu-product {
+  border-top: 1px solid rgb(245 232 211 / 28%);
+}
+
+.menu-product svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 759px) {
+  #product-menu {
+    width: 100%;
+  }
+
+  .menu-header .site-logo {
+    visibility: visible;
+  }
+
+  .menu-product {
+    font-size: clamp(34px, 10vw, 52px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #product-menu {
+    transform: translateX(-100%);
+    transition: transform 280ms cubic-bezier(.22, 1, .36, 1),
+      display 280ms allow-discrete, overlay 280ms allow-discrete;
+  }
+
+  #product-menu:popover-open {
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    #product-menu:popover-open {
+      transform: translateX(-100%);
+    }
+  }
+
+  .menu-product svg {
+    transition: transform 160ms ease;
+  }
+
+  .menu-product:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
 }
 
 @font-face {
@@ -54,6 +168,7 @@ body {
 }
 
 .story {
+  --gutter: clamp(20px, 4vw, 72px);
   --ink: #493329;
   --cream: #f5e8d3;
   --moss: #34452b;

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Icon } from "./icons";
+import { ProductMenu } from "./product-menu";
 import { ScrollStory } from "./scroll-story";
 
 const pillars = [
@@ -42,9 +43,7 @@ function Hero() {
   return (
     <div className="home">
       <header className="site-header">
-        <span role="img" aria-label="Menu">
-          <Icon name="menu" />
-        </span>
+        <ProductMenu />
         <span className="site-logo" role="img" aria-label="Mountaineer" />
         <span role="img" aria-label="Cart">
           <Icon name="cart" />
@@ -143,6 +142,7 @@ function Guide({ id, title, children }: { id: string; title: string; children: R
       <button
         className="guide-close"
         type="button"
+        autoFocus
         aria-label="Close guide"
         popoverTarget={id}
         popoverTargetAction="hide"
