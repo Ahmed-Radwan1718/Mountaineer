@@ -118,7 +118,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return (
     <CartContext.Provider value={{ count, open, add }}>
       {children}
-      <dialog ref={panel} className={`story ${styles.panel}`} closedby="any" aria-labelledby="cart-title">
+      <dialog ref={panel} className={`story drawer ${styles.panel}`} closedby="any" aria-labelledby="cart-title">
         <div className={styles.heading}>
           <h2 id="cart-title">Your cart</h2>
           <button type="button" onClick={close} aria-label="Close cart">

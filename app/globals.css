@@ -42,11 +42,12 @@ body {
   margin: -9px;
 }
 
-html:has(#product-menu:popover-open) {
+html:has(.drawer:is(:popover-open, [open])) {
   overflow: hidden;
 }
 
 #product-menu {
+  --drawer-offset: -100%;
   box-sizing: border-box;
   inset: 0 auto 0 0;
   margin: 0;
@@ -61,7 +62,7 @@ html:has(#product-menu:popover-open) {
   background: var(--moss);
 }
 
-#product-menu::backdrop {
+.drawer::backdrop {
   background: rgb(40 24 15 / 30%);
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
@@ -117,37 +118,37 @@ html:has(#product-menu:popover-open) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #product-menu {
-    --menu-duration: 340ms;
-    transform: translateX(-100%);
+  .drawer {
+    --drawer-duration: 340ms;
+    transform: translateX(var(--drawer-offset, 100%));
     transition:
-      transform var(--menu-duration) cubic-bezier(.4, 0, .25, 1),
-      display var(--menu-duration) allow-discrete,
-      overlay var(--menu-duration) allow-discrete;
+      transform var(--drawer-duration) cubic-bezier(.4, 0, .25, 1),
+      display var(--drawer-duration) allow-discrete,
+      overlay var(--drawer-duration) allow-discrete;
   }
 
-  #product-menu:popover-open {
+  .drawer:is(:popover-open, [open]) {
     transform: translateX(0);
   }
 
-  #product-menu::backdrop {
+  .drawer::backdrop {
     opacity: 0;
     transition:
-      opacity var(--menu-duration) ease-in-out,
-      display var(--menu-duration) allow-discrete,
-      overlay var(--menu-duration) allow-discrete;
+      opacity var(--drawer-duration) ease-in-out,
+      display var(--drawer-duration) allow-discrete,
+      overlay var(--drawer-duration) allow-discrete;
   }
 
-  #product-menu:popover-open::backdrop {
+  .drawer:is(:popover-open, [open])::backdrop {
     opacity: 1;
   }
 
   @starting-style {
-    #product-menu:popover-open {
-      transform: translateX(-100%);
+    .drawer:is(:popover-open, [open]) {
+      transform: translateX(var(--drawer-offset, 100%));
     }
 
-    #product-menu:popover-open::backdrop {
+    .drawer:is(:popover-open, [open])::backdrop {
       opacity: 0;
     }
   }

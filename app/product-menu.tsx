@@ -19,6 +19,7 @@ export function ProductMenu() {
       </button>
       <nav
         id="product-menu"
+        className="drawer"
         aria-label="Products"
         popover="auto"
         ref={menu}
