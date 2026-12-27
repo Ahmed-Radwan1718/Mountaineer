@@ -36,6 +36,14 @@ export default function WalnutBoardSet() {
         <h1 id="set-title">Walnut <em>cutting boards</em></h1>
         <p className={styles.price}>{priceLabel(boardSet.price)}</p>
         <p className={styles.description}>{boardSet.description}</p>
+        <fieldset className={styles.options} aria-label="Choose boards">
+          {["Small", "Large", "Both"].map((option) => (
+            <label key={option}>
+              <input type="radio" name="boards" value={option} defaultChecked={option === "Both"} />
+              {option}
+            </label>
+          ))}
+        </fieldset>
         <AddToCart />
         <div className={styles.details}>
           <SetDetails title="What’s included">
@@ -69,12 +77,6 @@ export default function WalnutBoardSet() {
                   <td>2.3 kg</td>
                 </tr>
               </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row" colSpan={2}>Full set</th>
-                  <td>3.0 kg</td>
-                </tr>
-              </tfoot>
             </table>
           </SetDetails>
         </div>
