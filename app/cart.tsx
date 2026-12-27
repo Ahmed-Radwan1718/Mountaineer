@@ -130,8 +130,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         ) : (
           <>
             <div className={styles.line}>
-              <Link href="/cutting-boards" onClick={close}>{boardSet.name}</Link>
-              <p>Set of 2 · {priceLabel(boardSet.price)} per set</p>
+              <Link href={boardSet.href} onClick={close}>{boardSet.name}</Link>
+              <p>{boardSet.edition} · {priceLabel(boardSet.price)} per set</p>
               <div className={styles.controls}>
                 <Quantity value={count} change={update} />
                 <button type="button" className={styles.remove} onClick={() => update(0)}>Remove</button>

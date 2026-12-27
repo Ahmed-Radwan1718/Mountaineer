@@ -1,13 +1,17 @@
 export const boardSet = {
   id: "walnut-board-set",
+  href: "/cutting-boards/walnut-board-set",
   name: "Walnut cutting boards",
+  edition: "Set of 2",
   material: "Solid walnut",
   price: 3000, // Temporary price in EGP for the complete set.
   description: "One small board and one large, both in solid walnut. The curved ends make them easy to lift from the counter.",
 };
 
+export const cuttingBoards = [boardSet];
+
 export const products = [
-  boardSet,
+  ...cuttingBoards,
   // Sample catalog entry. Confirm price and details before launch.
   {
     id: "bowls",

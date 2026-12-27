@@ -1,157 +1,84 @@
-.product {
-  box-sizing: border-box;
-  width: min(86vw, 1440px);
-  margin: clamp(28px, 6svh, 104px) auto 8svh;
+.collection {
+  max-width: 1640px;
+  margin: clamp(28px, 5svh, 76px) auto 8svh;
+  padding-inline: var(--gutter);
+}
+
+.collection h1 {
+  margin: 0 0 clamp(26px, 3vw, 52px) -.035em;
+  font: 400 clamp(40px, 4.6vw, 76px)/1.1 var(--display);
+  letter-spacing: -.03em;
+}
+
+.grid {
   display: grid;
-  grid-template-columns: 53fr 39fr;
-  gap: 8%;
-  align-items: start;
-}
-
-.media {
-  min-width: 0;
-  aspect-ratio: 1.06;
-  border-radius: 5px;
-  background: #ecdbc1;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 15px;
-  color: #7a614b;
-  font-size: 14px;
-}
-
-.media :global(.site-logo) {
-  width: clamp(82px, 7vw, 115px);
-  background: currentColor;
-  opacity: .42;
-}
-
-.info {
-  padding-top: clamp(10px, 2vw, 38px);
-  min-width: 0;
-}
-
-.edition {
-  color: var(--moss);
-  margin: 0 0 18px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .17em;
-  text-transform: uppercase;
-}
-
-.info h1 {
-  font: 400 min(5vw, 84px)/1.05 var(--display);
-  letter-spacing: -.026em;
-  margin: 0 0 0 -.035em;
-}
-
-.info h1 em {
-  display: block;
-}
-
-.price {
-  font-size: clamp(20px, 1.55vw, 26px);
-  margin: 22px 0 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.description {
-  margin: clamp(20px, 2vw, 32px) 0;
-  font-size: clamp(16px, 1.22vw, 20px);
-  line-height: 1.6;
-  max-width: 43ch;
-  text-wrap: pretty;
-}
-
-.details {
-  margin-top: clamp(28px, 3vw, 48px);
-  border-top: 1px solid rgb(73 51 41 / 28%);
-}
-
-.details details {
-  border-bottom: 1px solid rgb(73 51 41 / 28%);
-}
-
-.details summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(32px, 3.5vw, 56px) clamp(16px, 2vw, 36px);
   list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.1em 0;
-  cursor: pointer;
-  font-size: clamp(16px, 1.16vw, 19px);
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 
-.details summary::-webkit-details-marker {
-  display: none;
+.placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #ecdbc1;
+  border-radius: 5px;
 }
 
-.details summary:hover {
+.placeholder :global(.site-logo) {
+  width: min(25%, 86px);
+  opacity: .28;
+}
+
+.card h2 {
+  margin: .65em 0 .3em;
+  font: 400 clamp(20px, 1.8vw, 30px)/1.2 var(--display);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.card p {
+  margin: auto 0 0;
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.5;
+}
+
+.card p span {
   color: var(--moss);
+  white-space: nowrap;
 }
 
-.details svg {
-  width: 18px;
-  height: 18px;
+.card:is(:hover, :focus-visible) h2 {
+  color: var(--moss);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
 }
 
-.details details[open] svg {
-  transform: rotate(45deg);
-}
-
-.details dl,
-.details p {
-  font-size: clamp(15px, 1.1vw, 18px);
-  line-height: 1.55;
-  max-width: 45ch;
-  margin: 0 0 1.25em;
-}
-
-.details dt {
-  font-weight: 700;
-}
-
-.details dd {
-  margin: .2em 0 1em;
-}
-
-@media (min-width: 901px) and (min-height: 640px) {
-  .media {
-    position: sticky;
-    top: 4svh;
-    max-height: 90svh;
-    width: 100%;
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 900px) {
-  .product {
-    width: min(100% - 2 * var(--gutter), 580px);
-    margin-top: 16px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 40px);
+@media (max-width: 759px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .media {
-    aspect-ratio: 1.32;
-  }
-
-  .info {
-    padding-top: 0;
-  }
-
-  .info h1 {
-    font-size: min(11vw, 68px);
-  }
-
-  .edition {
-    font-size: 11px;
-    margin-bottom: 12px;
-  }
-
-  .description {
-    margin: 18px 0 24px;
+@media (max-width: 359px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
 }

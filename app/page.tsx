@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./icons";
 import { MixingBowlsGuide } from "./product-guide";
-import { boardSet } from "./products";
 import { ScrollStory } from "./scroll-story";
 import { SiteHeader } from "./site-header";
 
@@ -120,7 +119,7 @@ function Collection() {
         <div className="products">
           <Link href="/cutting-boards">
             <span className="product-image"><Boards /></span>
-            <span className="product-name">{boardSet.name} <Icon name="diagonal" /></span>
+            <span className="product-name">Cutting boards <Icon name="diagonal" /></span>
           </Link>
           <button type="button" popoverTarget="bowl-guide">
             <span className="product-image"><MixingBowls /></span>

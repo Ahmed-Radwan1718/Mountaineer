@@ -1,0 +1,157 @@
+.product {
+  box-sizing: border-box;
+  width: min(86vw, 1440px);
+  margin: clamp(28px, 6svh, 104px) auto 8svh;
+  display: grid;
+  grid-template-columns: 53fr 39fr;
+  gap: 8%;
+  align-items: start;
+}
+
+.media {
+  min-width: 0;
+  aspect-ratio: 1.06;
+  border-radius: 5px;
+  background: #ecdbc1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 15px;
+  color: #7a614b;
+  font-size: 14px;
+}
+
+.media :global(.site-logo) {
+  width: clamp(82px, 7vw, 115px);
+  background: currentColor;
+  opacity: .42;
+}
+
+.info {
+  padding-top: clamp(10px, 2vw, 38px);
+  min-width: 0;
+}
+
+.edition {
+  color: var(--moss);
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.info h1 {
+  font: 400 min(5vw, 84px)/1.05 var(--display);
+  letter-spacing: -.026em;
+  margin: 0 0 0 -.035em;
+}
+
+.info h1 em {
+  display: block;
+}
+
+.price {
+  font-size: clamp(20px, 1.55vw, 26px);
+  margin: 22px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  margin: clamp(20px, 2vw, 32px) 0;
+  font-size: clamp(16px, 1.22vw, 20px);
+  line-height: 1.6;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+
+.details {
+  margin-top: clamp(28px, 3vw, 48px);
+  border-top: 1px solid rgb(73 51 41 / 28%);
+}
+
+.details details {
+  border-bottom: 1px solid rgb(73 51 41 / 28%);
+}
+
+.details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1em 0;
+  cursor: pointer;
+  font-size: clamp(16px, 1.16vw, 19px);
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary:hover {
+  color: var(--moss);
+}
+
+.details svg {
+  width: 18px;
+  height: 18px;
+}
+
+.details details[open] svg {
+  transform: rotate(45deg);
+}
+
+.details dl,
+.details p {
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.55;
+  max-width: 45ch;
+  margin: 0 0 1.25em;
+}
+
+.details dt {
+  font-weight: 700;
+}
+
+.details dd {
+  margin: .2em 0 1em;
+}
+
+@media (min-width: 901px) and (min-height: 640px) {
+  .media {
+    position: sticky;
+    top: 4svh;
+    max-height: 90svh;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .product {
+    width: min(100% - 2 * var(--gutter), 580px);
+    margin-top: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 40px);
+  }
+
+  .media {
+    aspect-ratio: 1.32;
+  }
+
+  .info {
+    padding-top: 0;
+  }
+
+  .info h1 {
+    font-size: min(11vw, 68px);
+  }
+
+  .edition {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+
+  .description {
+    margin: 18px 0 24px;
+  }
+}
