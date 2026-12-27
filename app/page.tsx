@@ -1,145 +1,117 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./icons";
 import { MixingBowlsGuide } from "./product-guide";
-import { ScrollStory } from "./scroll-story";
+import { boardSet } from "./products";
 import { SiteHeader } from "./site-header";
-
-const pillars = [
-  {
-    name: "Practicality",
-    view: "grip",
-    alt: "The curved ends and rounded corners of two walnut boards.",
-    copy: "The curved end gives you a comfortable grip when you lift the board to slide chopped vegetables into the pan.",
-  },
-  {
-    name: "Material safety",
-    view: "grain",
-    alt: "The Mountaineer name engraved across the fine grain of the walnut.",
-    copy: "We choose the surfaces that touch your food with care. Solid walnut for chopping, stainless steel for mixing.",
-  },
-  {
-    name: "Longevity",
-    view: "edge",
-    alt: "A low side view of the solid walnut edges of both boards.",
-    copy: "Hand wash your board and dry it upright. When knife marks become grooves you can no longer clean, it’s time to replace it.",
-  },
-];
-
-function Boards({ hero = false }: { hero?: boolean }) {
-  return (
-    <Image
-      className="board-render"
-      src="/boards/walnut-pair.webp"
-      alt={hero ? "Two walnut cutting boards with curved ends, stacked at an angle." : ""}
-      width={2100}
-      height={1701}
-      unoptimized
-      loading={hero ? "eager" : "lazy"}
-      fetchPriority={hero ? "high" : "auto"}
-    />
-  );
-}
+import styles from "./page.module.css";
 
 function Hero() {
   return (
-    <div className="home">
-      <SiteHeader />
-      <div className="board-hero">
-        <div className="hero-copy">
-          <h1>Non-toxic everyday <em>kitchenware</em></h1>
-          <a className="board-action" href="#products">
-            Explore products
-            <Icon name="right" />
-          </a>
-        </div>
-        <div className="hero-boards"><Boards hero /></div>
+    <div className={styles.hero}>
+      <div>
+        <h1>Non-toxic everyday <em>kitchenware.</em></h1>
+        <a className="board-action" href="#products">
+          Explore products <Icon name="right" />
+        </a>
       </div>
+      <div className={styles.photo} aria-hidden="true" />
     </div>
   );
 }
 
-function Standard() {
+function Category({ name, material }: { name: string; material: string }) {
   return (
-    <section className="standard" aria-label="Product features">
-      {pillars.map(({ name, view, alt, copy }) => (
-        <article key={view} className="pillar" id={view}>
-          <div className="detail">
-            <Image
-              src={`/boards/${view}.webp`}
-              width={1600}
-              height={1600}
-              alt={alt}
-              unoptimized
-              fetchPriority="low"
-            />
-          </div>
-          <div className="explanation">
-            <h2>{name}</h2>
-            <p>{copy}</p>
-          </div>
-        </article>
-      ))}
-      <nav className="steps" aria-label="Choose a feature">
-        {pillars.map(({ name, view }, index) => (
-          <button key={view} type="button" aria-label={name} aria-controls={view}>
-            0{index + 1}
-          </button>
-        ))}
-      </nav>
-      <a className="to-products" href="#products">
-        Explore products <Icon name="right" />
-      </a>
-    </section>
-  );
-}
-
-function MixingBowls() {
-  // Follow the outer rim of the existing photograph so the cream shows through.
-  return (
-    <svg className="bowl-render" viewBox="370 35 542 446" aria-hidden="true">
-      <defs>
-        <clipPath id="bowl-outline">
-          <path d="M379 194 C379 111 498 44 646 44 C790 44 904 114 904 201
-            C904 221 898 237 892 254 C873 316 848 366 804 408
-            C764 447 711 472 640 472 C565 472 512 449 469 404
-            C417 350 379 267 379 194Z" />
-        </clipPath>
-      </defs>
-      <image href="/bowls.webp" width="1000" height="563" clipPath="url(#bowl-outline)" />
-    </svg>
+    <>
+      <span className={styles.photo} aria-hidden="true" />
+      <span className={styles.productInfo}>
+        <span className={styles.name}>{name}</span>
+        <span className={styles.material}>{material}</span>
+        <span className={styles.explore}>Explore <Icon name="right" /></span>
+      </span>
+    </>
   );
 }
 
 function Collection() {
   return (
-    <section id="products" tabIndex={-1} aria-labelledby="collection-title">
-      <div className="shelf">
-        <h2 id="collection-title">The <em>collection</em></h2>
-        <div className="products">
-          <Link href="/cutting-boards">
-            <span className="product-image"><Boards /></span>
-            <span className="product-name">Cutting boards <Icon name="diagonal" /></span>
-          </Link>
-          <button type="button" popoverTarget="bowl-guide">
-            <span className="product-image"><MixingBowls /></span>
-            <span className="product-name">Mixing bowls <Icon name="diagonal" /></span>
-          </button>
+    <section id="products" className={styles.collection} tabIndex={-1} aria-labelledby="collection-title">
+      <h2 id="collection-title">The <em>collection</em></h2>
+      <div className={styles.categories}>
+        <Link href="/cutting-boards">
+          <Category name="Cutting boards" material={boardSet.material} />
+        </Link>
+        <button type="button" aria-haspopup="dialog" popoverTarget="bowl-guide">
+          <Category name="Mixing bowls" material="Stainless steel" />
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function Philosophy() {
+  return (
+    <section className={styles.philosophy} aria-labelledby="philosophy-title">
+      <h2 id="philosophy-title">What matters in a <em>kitchen.</em></h2>
+      <div className={styles.pillars}>
+        <div>
+          <h3>Practicality</h3>
+          <p>How it feels to use, every day.</p>
+        </div>
+        <div>
+          <h3>Material safety</h3>
+          <p>What comes into contact with your food.</p>
+        </div>
+        <div>
+          <h3>Longevity</h3>
+          <p>How well it holds up over time.</p>
         </div>
       </div>
     </section>
   );
 }
 
+function CloseUp() {
+  return (
+    <section className={styles.detail} aria-labelledby="detail-title">
+      <div className={styles.photo} aria-hidden="true" />
+      <div className={styles.caption}>
+        <h2 id="detail-title">A closer <em>look</em></h2>
+        <p>The curve at the end of each walnut board gives your fingers room to lift it from the counter.</p>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.footerContent}>
+        <div className={styles.brand}>
+          <span className="site-logo" aria-hidden="true" />
+          Mountaineer
+        </div>
+        <nav aria-label="Footer">
+          <Link href="/cutting-boards">Cutting boards</Link>
+          <button type="button" aria-haspopup="dialog" popoverTarget="bowl-guide">Mixing bowls</button>
+        </nav>
+        <a href="#top">Back to top <Icon name="right" /></a>
+      </div>
+    </footer>
+  );
+}
+
 export default function Home() {
   return (
-    <ScrollStory>
-      <div className="stage">
+    <div className="story" id="top">
+      <SiteHeader />
+      <main className={styles.home}>
         <Hero />
-        <Standard />
-      </div>
-      <Collection />
+        <Collection />
+        <Philosophy />
+        <CloseUp />
+      </main>
+      <Footer />
       <MixingBowlsGuide />
-    </ScrollStory>
+    </div>
   );
 }
