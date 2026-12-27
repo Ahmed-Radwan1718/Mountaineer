@@ -5,42 +5,23 @@ import { Icon } from "./icons";
 
 export function ProductMenu() {
   const menu = useRef<HTMLElement>(null);
-  const close = useRef<HTMLButtonElement>(null);
 
   function dismiss() {
-    menu.current?.hidePopover();
+    if (menu.current?.matches(":popover-open")) menu.current.hidePopover();
   }
 
   return (
-    <>
-      <button className="menu-toggle" type="button" aria-label="Open menu" popoverTarget="product-menu">
+    <div
+      className="menu"
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) dismiss();
+      }}
+    >
+      <button className="menu-toggle" type="button" aria-label="Menu" popoverTarget="product-menu">
         <Icon name="menu" />
+        <Icon name="close" />
       </button>
-      <nav
-        id="product-menu"
-        aria-label="Products"
-        popover="auto"
-        ref={menu}
-        onToggle={event => {
-          if (event.newState === "open") close.current?.focus({ preventScroll: true });
-        }}
-        onBlur={event => {
-          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) dismiss();
-        }}
-      >
-        <div className="menu-header">
-          <button
-            className="menu-toggle"
-            type="button"
-            ref={close}
-            aria-label="Close menu"
-            popoverTarget="product-menu"
-            popoverTargetAction="hide"
-          >
-            <Icon name="close" />
-          </button>
-          <span className="site-logo" aria-hidden="true" />
-        </div>
+      <nav id="product-menu" aria-label="Products" popover="auto" ref={menu}>
         <button className="menu-product" type="button" aria-haspopup="dialog" popoverTarget="board-guide" onClick={dismiss}>
           Cutting boards <Icon name="right" />
         </button>
@@ -48,6 +29,6 @@ export function ProductMenu() {
           Mixing bowls <Icon name="right" />
         </button>
       </nav>
-    </>
+    </div>
   );
 }
