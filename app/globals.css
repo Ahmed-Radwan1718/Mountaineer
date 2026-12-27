@@ -69,10 +69,6 @@ html:has(#product-menu:popover-open) {
   background: rgb(40 24 15 / 30%);
 }
 
-.home:has(#product-menu:popover-open) .hero-copy {
-  visibility: hidden;
-}
-
 .menu-header {
   padding-inline: 0;
   margin-bottom: clamp(12px, 2.5svh, 32px);
