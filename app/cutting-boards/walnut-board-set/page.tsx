@@ -47,9 +47,35 @@ export default function WalnutBoardSet() {
           <SetDetails title="Material">
             <p>{boardSet.material}</p>
           </SetDetails>
-          <SetDetails title="Care &amp; replacement">
-            <p>Wash by hand with warm, soapy water and dry upright. Keep both boards out of the dishwasher.</p>
-            <p>Replace a board when it becomes heavily worn or develops grooves that are difficult to clean.</p>
+          <SetDetails title="Product details">
+            {/* CAD volumes × 609 kg/m³ (AHEC American walnut at 12% moisture), rounded to 0.1 kg. */}
+            <table aria-label="Board dimensions and estimated weights">
+              <thead>
+                <tr>
+                  <th scope="col">Board</th>
+                  <th scope="col">Dimensions</th>
+                  <th scope="col">Est. weight</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Small</th>
+                  <td>30 × 20 × 2 cm</td>
+                  <td>0.7 kg</td>
+                </tr>
+                <tr>
+                  <th scope="row">Large</th>
+                  <td>45 × 30 × 3 cm</td>
+                  <td>2.3 kg</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colSpan={2}>Full set</th>
+                  <td>3.0 kg</td>
+                </tr>
+              </tfoot>
+            </table>
           </SetDetails>
         </div>
       </section>
