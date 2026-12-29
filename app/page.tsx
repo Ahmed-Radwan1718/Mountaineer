@@ -90,10 +90,6 @@ function Footer() {
           <span className="site-logo" aria-hidden="true" />
           Mountaineer
         </div>
-        <nav aria-label="Footer">
-          <Link href="/cutting-boards">Cutting boards</Link>
-          <button type="button" aria-haspopup="dialog" popoverTarget="bowl-guide">Mixing bowls</button>
-        </nav>
         <small>© {new Date().getFullYear()} Mountaineer. All rights reserved.</small>
       </div>
     </footer>
