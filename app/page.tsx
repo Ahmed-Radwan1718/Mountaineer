@@ -94,7 +94,7 @@ function Footer() {
           <Link href="/cutting-boards">Cutting boards</Link>
           <button type="button" aria-haspopup="dialog" popoverTarget="bowl-guide">Mixing bowls</button>
         </nav>
-        <a href="#top">Back to top <Icon name="right" /></a>
+        <small>© {new Date().getFullYear()} Mountaineer. All rights reserved.</small>
       </div>
     </footer>
   );
@@ -102,7 +102,7 @@ function Footer() {
 
 export default function Home() {
   return (
-    <div className="story" id="top">
+    <div className="story">
       <SiteHeader />
       <main className={styles.home}>
         <Hero />
