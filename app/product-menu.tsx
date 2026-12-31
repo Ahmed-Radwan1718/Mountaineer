@@ -20,7 +20,7 @@ export function ProductMenu() {
       <nav
         id="product-menu"
         className="drawer"
-        aria-label="Products"
+        aria-label="Main"
         popover="auto"
         ref={menu}
         onToggle={event => {
@@ -43,12 +43,15 @@ export function ProductMenu() {
           </button>
           <span className="site-logo" aria-hidden="true" />
         </div>
-        <Link className="menu-product" href="/cutting-boards" onClick={dismiss}>
+        <Link className="menu-item" href="/cutting-boards" onClick={dismiss}>
           Cutting boards <Icon name="right" />
         </Link>
-        <button className="menu-product" type="button" aria-haspopup="dialog" popoverTarget="bowl-guide" onClick={dismiss}>
+        <button className="menu-item" type="button" aria-haspopup="dialog" popoverTarget="bowl-guide" onClick={dismiss}>
           Mixing bowls <Icon name="right" />
         </button>
+        <span className="menu-item menu-account" role="link" aria-disabled="true" title="Accounts are coming soon">
+          Account
+        </span>
       </nav>
     </>
   );

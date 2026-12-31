@@ -90,9 +90,6 @@ function Footer() {
           <span className="site-logo" aria-hidden="true" />
           Mountaineer
         </div>
-        <span className={styles.account} role="link" aria-disabled="true" title="Accounts are coming soon">
-          Account
-        </span>
         <small>© {new Date().getFullYear()} Mountaineer. All rights reserved.</small>
       </div>
     </footer>

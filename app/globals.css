@@ -25,7 +25,7 @@ body {
 }
 
 .menu-toggle,
-.menu-product {
+.menu-item {
   display: flex;
   align-items: center;
   border: 0;
@@ -48,6 +48,7 @@ html:has(.drawer:is(:popover-open, [open])) {
 
 #product-menu {
   --drawer-offset: -100%;
+  flex-direction: column;
   box-sizing: border-box;
   inset: 0 auto 0 0;
   margin: 0;
@@ -73,6 +74,7 @@ html:has(.drawer:is(:popover-open, [open])) {
 }
 
 #product-menu:popover-open {
+  display: flex;
   pointer-events: auto;
 }
 
@@ -86,7 +88,7 @@ html:has(.drawer:is(:popover-open, [open])) {
   background-color: currentColor;
 }
 
-.menu-product {
+.menu-item {
   width: 100%;
   min-height: 52px;
   justify-content: space-between;
@@ -97,11 +99,17 @@ html:has(.drawer:is(:popover-open, [open])) {
   text-decoration: none;
 }
 
-.menu-product + .menu-product {
+.menu-item + .menu-item {
   border-top: 1px solid rgb(245 232 211 / 28%);
 }
 
-.menu-product svg {
+.menu-account {
+  margin-top: auto;
+  cursor: default;
+  opacity: .8;
+}
+
+.menu-item svg {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
@@ -153,11 +161,11 @@ html:has(.drawer:is(:popover-open, [open])) {
     }
   }
 
-  .menu-product svg {
+  .menu-item svg {
     transition: transform 160ms ease;
   }
 
-  .menu-product:is(:hover, :focus-visible) svg {
+  .menu-item:is(:hover, :focus-visible) svg {
     transform: translateX(4px);
   }
 }

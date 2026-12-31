@@ -195,17 +195,18 @@
   color: var(--cream);
 }
 
-.footerContent {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+.footerContent,
+.brand {
+  display: flex;
   align-items: center;
-  gap: 16px;
+}
+
+.footerContent {
+  justify-content: space-between;
   padding-block: clamp(36px, 5vw, 88px);
 }
 
 .brand {
-  display: flex;
-  align-items: center;
   gap: 14px;
   font: 400 clamp(20px, 1.8vw, 30px)/1 var(--display);
   letter-spacing: -.04em;
@@ -216,13 +217,7 @@
   background-color: currentColor;
 }
 
-.account {
-  font-size: clamp(15px, 1.1vw, 18px);
-  opacity: .8;
-}
-
 .footer small {
-  justify-self: end;
   font-size: clamp(13px, 1vw, 16px);
 }
 
@@ -284,7 +279,7 @@
   }
 
   .footerContent {
-    display: flex;
     flex-direction: column;
+    gap: 16px;
   }
 }
