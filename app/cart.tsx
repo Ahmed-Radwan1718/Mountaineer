@@ -9,6 +9,8 @@ import styles from "./cart.module.css";
 
 type Cart = {
   count: number;
+  subtotal: number;
+  ready: boolean;
   open: () => void;
   add: (sets: number) => void;
 };
@@ -16,7 +18,7 @@ type Cart = {
 const CartContext = createContext<Cart | null>(null);
 const storageKey = `mountaineer.cart.${boardSet.id}`;
 
-function useCart() {
+export function useCart() {
   const cart = useContext(CartContext);
   if (!cart) throw new Error("CartProvider is missing");
   return cart;
@@ -77,7 +79,9 @@ export function CartButton() {
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [count, setCount] = useState(0);
+  const [ready, setReady] = useState(false);
   const panel = useRef<HTMLDialogElement>(null);
+  const subtotal = count * boardSet.price;
 
   useEffect(() => {
     function load() {
@@ -89,6 +93,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
     }
     load();
+    setReady(true);
     window.addEventListener("storage", load);
     return () => window.removeEventListener("storage", load);
   }, []);
@@ -117,7 +122,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <CartContext.Provider value={{ count, open, add }}>
+    <CartContext.Provider value={{ count, subtotal, ready, open, add }}>
       {children}
       <dialog ref={panel} className={`story drawer ${styles.panel}`} closedby="any" aria-labelledby="cart-title">
         <div className={styles.heading}>
@@ -144,11 +149,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
               </div>
             </div>
             <p className={styles.subtotal} aria-live="polite">
-              Subtotal <span>{priceLabel(count * boardSet.price)}</span>
+              Subtotal <span>{priceLabel(subtotal)}</span>
             </p>
+            <Link className="board-action" href="/checkout" onClick={close}>Checkout</Link>
           </>
         )}
-        <button className="board-action" type="button" onClick={close}>Continue shopping</button>
       </dialog>
     </CartContext.Provider>
   );
